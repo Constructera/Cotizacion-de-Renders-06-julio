@@ -1,0 +1,2110 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#10100e" />
+  <meta name="description" content="Cotizacion interactiva de renders arquitectonicos para ConstrucTera." />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%2310100e'/%3E%3Cpath d='M14 49V25L32 13l18 12v24' fill='none' stroke='%23f2db9a' stroke-width='4'/%3E%3Cpath d='M23 49V35h18v14M14 49h36' fill='none' stroke='%23f7f0df' stroke-width='4'/%3E%3C/svg%3E" />
+  <title>ConstrucTera | Cotizacion de renders | Casa Habitacion Ahuatlan</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --charcoal: #10100e;
+      --charcoal-2: #181712;
+      --charcoal-3: #232018;
+      --paper: #f7f0df;
+      --paper-2: #ebe0c8;
+      --paper-3: #cfc2a7;
+      --ink: #191815;
+      --stone: #8f897b;
+      --line-dark: rgba(255, 255, 255, .14);
+      --line-light: rgba(22, 20, 16, .14);
+      --gold: #d9b46e;
+      --gold-2: #f2db9a;
+      --copper: #ad7358;
+      --teal: #7ec8bd;
+      --violet: #bba2ff;
+      --rose: #f5b4c8;
+      --green: #58c48c;
+      --danger: #cc765f;
+      --shadow: 0 28px 90px rgba(0, 0, 0, .34);
+      --max: 1220px;
+      --radius: 8px;
+      --rx: 0deg;
+      --ry: 0deg;
+      --mx: 50%;
+      --my: 50%;
+      --hue: 0deg;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      color: var(--paper);
+      background:
+        linear-gradient(90deg, rgba(255, 255, 255, .035) 1px, transparent 1px),
+        linear-gradient(0deg, rgba(255, 255, 255, .025) 1px, transparent 1px),
+        linear-gradient(150deg, #10100e 0%, #15130f 42%, #242019 100%);
+      background-size: 72px 72px, 72px 72px, auto;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      background:
+        repeating-linear-gradient(90deg, transparent 0 34px, rgba(217, 180, 110, .032) 34px 35px),
+        linear-gradient(180deg, rgba(255, 255, 255, .05), transparent 32%);
+      opacity: .62;
+      pointer-events: none;
+    }
+
+    a {
+      color: inherit;
+    }
+
+    button,
+    input {
+      font: inherit;
+    }
+
+    button {
+      cursor: pointer;
+    }
+
+    .shell {
+      width: min(var(--max), calc(100% - 40px));
+      margin: 0 auto;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(16, 16, 14, .76);
+      border-bottom: 1px solid var(--line-dark);
+      backdrop-filter: blur(18px);
+    }
+
+    .topbar-inner {
+      min-height: 72px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      color: var(--paper);
+      text-decoration: none;
+      min-width: 0;
+    }
+
+    .brand-mark {
+      width: 40px;
+      height: 40px;
+      flex: 0 0 40px;
+      display: grid;
+      place-items: center;
+      border: 1px solid rgba(217, 180, 110, .48);
+      border-radius: var(--radius);
+      background:
+        linear-gradient(135deg, rgba(217, 180, 110, .22), rgba(126, 200, 189, .08)),
+        rgba(255, 255, 255, .04);
+      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .06);
+    }
+
+    .brand-word {
+      font-weight: 800;
+      font-size: 21px;
+      letter-spacing: 0;
+      white-space: nowrap;
+    }
+
+    .brand-word span {
+      color: var(--gold-2);
+    }
+
+    .navline {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      color: rgba(247, 240, 223, .72);
+      font-size: 13px;
+      letter-spacing: 0;
+    }
+
+    .navline a {
+      text-decoration: none;
+      transition: color .18s ease;
+    }
+
+    .navline a:hover {
+      color: var(--gold-2);
+    }
+
+    .nav-cta {
+      padding: 10px 14px;
+      border: 1px solid rgba(217, 180, 110, .42);
+      border-radius: var(--radius);
+      color: var(--gold-2);
+      background: rgba(217, 180, 110, .06);
+    }
+
+    .hero {
+      min-height: 86vh;
+      display: grid;
+      align-items: stretch;
+      position: relative;
+      overflow: hidden;
+      border-bottom: 1px solid var(--line-dark);
+    }
+
+    .hero-media {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+    }
+
+    .hero-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: saturate(.94) contrast(1.03);
+      transform: scale(1.03);
+      animation: heroDrift 18s ease-in-out infinite alternate;
+    }
+
+    .hero-media::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(90deg, rgba(16, 16, 14, .94) 0%, rgba(16, 16, 14, .72) 36%, rgba(16, 16, 14, .38) 70%, rgba(16, 16, 14, .18) 100%),
+        linear-gradient(0deg, rgba(16, 16, 14, .92) 0%, rgba(16, 16, 14, .08) 52%, rgba(16, 16, 14, .38) 100%);
+    }
+
+    @keyframes heroDrift {
+      from {
+        transform: scale(1.03) translate3d(0, 0, 0);
+      }
+      to {
+        transform: scale(1.08) translate3d(-1.5%, -.6%, 0);
+      }
+    }
+
+    .hero-inner {
+      position: relative;
+      z-index: 1;
+      width: min(var(--max), calc(100% - 40px));
+      margin: 0 auto;
+      padding: 82px 0 34px;
+      display: grid;
+      grid-template-columns: minmax(0, 680px) minmax(320px, 430px);
+      gap: 52px;
+      align-items: end;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--gold-2);
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0;
+      text-transform: uppercase;
+    }
+
+    .eyebrow::before {
+      content: "";
+      width: 34px;
+      height: 1px;
+      background: var(--gold-2);
+    }
+
+    h1,
+    h2,
+    h3 {
+      margin: 0;
+      font-family: Georgia, "Times New Roman", serif;
+      font-weight: 500;
+      letter-spacing: 0;
+    }
+
+    h1 {
+      margin-top: 18px;
+      font-size: 74px;
+      line-height: .95;
+      max-width: 720px;
+    }
+
+    .hero-subtitle {
+      margin: 22px 0 0;
+      max-width: 650px;
+      color: rgba(247, 240, 223, .82);
+      font-size: 19px;
+    }
+
+    .hero-actions {
+      margin-top: 32px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .button {
+      min-height: 46px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 12px 16px;
+      border: 1px solid rgba(247, 240, 223, .22);
+      border-radius: var(--radius);
+      background: rgba(247, 240, 223, .08);
+      color: var(--paper);
+      text-decoration: none;
+      font-weight: 800;
+      transition: transform .18s ease, border-color .18s ease, background .18s ease;
+    }
+
+    .button:hover {
+      transform: translateY(-2px);
+      border-color: rgba(217, 180, 110, .55);
+      background: rgba(217, 180, 110, .12);
+    }
+
+    .button.primary {
+      border-color: rgba(217, 180, 110, .65);
+      color: #191815;
+      background: linear-gradient(135deg, var(--gold-2), var(--gold));
+      box-shadow: 0 16px 42px rgba(0, 0, 0, .22);
+    }
+
+    .quote-glass {
+      align-self: end;
+      border: 1px solid rgba(255, 255, 255, .20);
+      border-radius: var(--radius);
+      background: rgba(16, 16, 14, .62);
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(22px);
+      overflow: hidden;
+    }
+
+    .quote-glass-head {
+      padding: 24px 24px 18px;
+      border-bottom: 1px solid var(--line-dark);
+    }
+
+    .quote-label {
+      color: var(--gold-2);
+      font-size: 12px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0;
+    }
+
+    .quote-glass h2 {
+      margin-top: 8px;
+      font-size: 33px;
+      line-height: 1.06;
+    }
+
+    .quote-metrics {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    .metric {
+      min-height: 94px;
+      padding: 18px 20px;
+      border-right: 1px solid var(--line-dark);
+      border-bottom: 1px solid var(--line-dark);
+    }
+
+    .metric:nth-child(2n) {
+      border-right: 0;
+    }
+
+    .metric strong {
+      display: block;
+      color: var(--paper);
+      font-size: 22px;
+      line-height: 1.1;
+    }
+
+    .metric span {
+      display: block;
+      margin-top: 6px;
+      color: rgba(247, 240, 223, .62);
+      font-size: 12px;
+    }
+
+    .hero-bottom {
+      position: relative;
+      z-index: 1;
+      width: min(var(--max), calc(100% - 40px));
+      margin: 0 auto;
+      padding-bottom: 28px;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 22px;
+      align-items: end;
+      color: rgba(247, 240, 223, .70);
+      font-size: 13px;
+    }
+
+    .ticker {
+      overflow: hidden;
+      border: 1px solid var(--line-dark);
+      border-radius: var(--radius);
+      background: rgba(16, 16, 14, .44);
+    }
+
+    .ticker-track {
+      display: flex;
+      width: max-content;
+      animation: ticker 28s linear infinite;
+    }
+
+    .ticker span {
+      padding: 12px 18px;
+      color: rgba(247, 240, 223, .72);
+      white-space: nowrap;
+    }
+
+    @keyframes ticker {
+      to {
+        transform: translateX(-50%);
+      }
+    }
+
+    .main-band {
+      background:
+        linear-gradient(90deg, rgba(25, 24, 21, .06) 1px, transparent 1px),
+        linear-gradient(0deg, rgba(25, 24, 21, .045) 1px, transparent 1px),
+        var(--paper);
+      background-size: 58px 58px, 58px 58px, auto;
+      color: var(--ink);
+    }
+
+    .main-inner {
+      width: min(var(--max), calc(100% - 40px));
+      margin: 0 auto;
+      padding: 72px 0 86px;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 390px;
+      gap: 28px;
+      align-items: start;
+    }
+
+    .content-stack {
+      display: grid;
+      gap: 42px;
+    }
+
+    .section-head {
+      margin-bottom: 18px;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 20px;
+      align-items: end;
+    }
+
+    .section-kicker {
+      color: #82633a;
+      font-size: 12px;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 0;
+    }
+
+    .section-head h2 {
+      margin-top: 6px;
+      color: var(--ink);
+      font-size: 44px;
+      line-height: 1.06;
+    }
+
+    .section-copy {
+      margin: 10px 0 0;
+      max-width: 700px;
+      color: #5c564c;
+      font-size: 15px;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 38px;
+      padding: 9px 13px;
+      border: 1px solid rgba(25, 24, 21, .18);
+      border-radius: var(--radius);
+      color: #5c4a2a;
+      background: rgba(217, 180, 110, .18);
+      font-size: 12px;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    .activities {
+      border-top: 1px solid var(--line-light);
+    }
+
+    .activity {
+      border-bottom: 1px solid var(--line-light);
+    }
+
+    .activity.is-provided {
+      background: rgba(88, 196, 140, .08);
+    }
+
+    .activity-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 230px;
+      gap: 22px;
+      align-items: center;
+      padding: 18px 0;
+    }
+
+    .activity-trigger {
+      width: 100%;
+      min-height: 84px;
+      padding: 8px 0;
+      border: 0;
+      background: transparent;
+      color: var(--ink);
+      text-align: left;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 32px;
+      line-height: 1.05;
+      letter-spacing: 0;
+    }
+
+    .activity-trigger:focus-visible {
+      outline: 2px solid #8a6b36;
+      outline-offset: 4px;
+    }
+
+    .activity-side {
+      display: grid;
+      gap: 10px;
+      justify-items: end;
+    }
+
+    .activity-price {
+      text-align: right;
+      line-height: 1.1;
+    }
+
+    .activity-price strong {
+      display: block;
+      font-size: 24px;
+    }
+
+    .activity-price small {
+      color: #6e675c;
+      font-size: 11px;
+    }
+
+    .provided {
+      display: grid;
+      justify-items: end;
+      gap: 4px;
+      color: #4f4a42;
+      font-size: 12px;
+      text-align: right;
+      user-select: none;
+    }
+
+    .provided input {
+      width: 19px;
+      height: 19px;
+      accent-color: var(--green);
+    }
+
+    .provided-line {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 850;
+    }
+
+    .provided-note {
+      max-width: 210px;
+      color: #756f64;
+      font-size: 11px;
+      line-height: 1.25;
+    }
+
+    .activity-panel {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows .32s ease;
+    }
+
+    .activity-panel[aria-hidden="false"] {
+      grid-template-rows: 1fr;
+    }
+
+    .activity-panel-inner {
+      overflow: hidden;
+    }
+
+    .activity-detail {
+      padding: 0 0 28px;
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(260px, .85fr);
+      gap: 26px;
+    }
+
+    .activity-detail h3 {
+      margin-bottom: 10px;
+      color: #332f28;
+      font-family: Inter, ui-sans-serif, system-ui, sans-serif;
+      font-size: 13px;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 0;
+    }
+
+    .step-list {
+      margin: 0;
+      padding-left: 21px;
+      display: grid;
+      gap: 8px;
+      color: #4f4a42;
+      font-size: 14px;
+    }
+
+    .why-box {
+      padding: 18px;
+      border: 1px solid rgba(25, 24, 21, .16);
+      border-radius: var(--radius);
+      background:
+        linear-gradient(135deg, rgba(217, 180, 110, .20), rgba(126, 200, 189, .10)),
+        rgba(255, 255, 255, .34);
+    }
+
+    .why-box p {
+      margin: 0;
+      color: #4a4439;
+      font-size: 14px;
+    }
+
+    .why-box p + p {
+      margin-top: 10px;
+    }
+
+    .package-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+      perspective: 1100px;
+    }
+
+    .package {
+      position: relative;
+      min-height: 310px;
+    }
+
+    .package input {
+      position: absolute;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .stamp {
+      --local-hue: 0deg;
+      position: relative;
+      height: 100%;
+      display: grid;
+      align-content: space-between;
+      gap: 18px;
+      padding: 22px;
+      border: 1px solid rgba(25, 24, 21, .18);
+      border-radius: var(--radius);
+      overflow: hidden;
+      background:
+        linear-gradient(145deg, rgba(255, 255, 255, .78), rgba(235, 224, 200, .84)),
+        linear-gradient(120deg, rgba(217, 180, 110, .28), rgba(126, 200, 189, .22));
+      color: #171612;
+      transform: perspective(900px) rotateX(var(--rx)) rotateY(var(--ry)) translateZ(0);
+      transition: transform .2s ease, border-color .18s ease, box-shadow .18s ease;
+      cursor: pointer;
+      isolation: isolate;
+    }
+
+    .stamp::before {
+      content: "";
+      position: absolute;
+      inset: -35%;
+      z-index: -1;
+      background:
+        conic-gradient(from calc(var(--hue) + var(--local-hue)),
+          rgba(242, 219, 154, .18),
+          rgba(126, 200, 189, .30),
+          rgba(187, 162, 255, .28),
+          rgba(245, 180, 200, .24),
+          rgba(242, 219, 154, .18));
+      opacity: .85;
+      filter: saturate(1.22);
+      transform: translate3d(calc((var(--mx) - 50%) * .08), calc((var(--my) - 50%) * .08), 0);
+      pointer-events: none;
+    }
+
+    .stamp::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      background:
+        radial-gradient(circle at var(--mx) var(--my), rgba(255, 255, 255, .68), transparent 22%),
+        repeating-linear-gradient(115deg, rgba(255, 255, 255, .18) 0 2px, transparent 2px 9px);
+      mix-blend-mode: overlay;
+      opacity: .62;
+      pointer-events: none;
+    }
+
+    .package input:checked + .stamp {
+      border-color: rgba(133, 88, 42, .68);
+      box-shadow: 0 24px 70px rgba(25, 24, 21, .22), inset 0 0 0 2px rgba(133, 88, 42, .20);
+    }
+
+    .package input:focus-visible + .stamp {
+      outline: 2px solid #825d28;
+      outline-offset: 4px;
+    }
+
+    .stamp:hover {
+      transform: perspective(900px) rotateX(calc(var(--rx) * 1.12)) rotateY(calc(var(--ry) * 1.12)) translateY(-4px);
+      border-color: rgba(133, 88, 42, .54);
+    }
+
+    .stamp-edge {
+      position: absolute;
+      inset: 12px;
+      border: 1px dashed rgba(25, 24, 21, .24);
+      border-radius: 6px;
+      pointer-events: none;
+    }
+
+    .stamp-top {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      align-items: start;
+    }
+
+    .package-name {
+      font-size: 13px;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 0;
+    }
+
+    .package-renders {
+      margin-top: 8px;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 44px;
+      line-height: .95;
+    }
+
+    .package-badge {
+      flex: 0 0 auto;
+      padding: 7px 9px;
+      border: 1px solid rgba(25, 24, 21, .22);
+      border-radius: var(--radius);
+      background: rgba(255, 255, 255, .42);
+      color: #5c4420;
+      font-size: 10px;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 0;
+    }
+
+    .package-total {
+      font-size: 34px;
+      font-weight: 900;
+      line-height: 1;
+    }
+
+    .package-meta {
+      margin-top: 7px;
+      color: #5f584c;
+      font-size: 12px;
+    }
+
+    .package-list {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      display: grid;
+      gap: 8px;
+      color: #3f3a31;
+      font-size: 13px;
+    }
+
+    .package-list li {
+      display: grid;
+      grid-template-columns: 16px minmax(0, 1fr);
+      gap: 8px;
+    }
+
+    .package-list li::before {
+      content: "";
+      width: 8px;
+      height: 8px;
+      margin-top: 6px;
+      border-radius: 50%;
+      background: #7d5e28;
+      box-shadow: 0 0 0 4px rgba(125, 94, 40, .12);
+    }
+
+    .process-strip {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      border-top: 1px solid var(--line-light);
+      border-left: 1px solid var(--line-light);
+    }
+
+    .process-item {
+      min-height: 190px;
+      padding: 20px;
+      border-right: 1px solid var(--line-light);
+      border-bottom: 1px solid var(--line-light);
+    }
+
+    .process-num {
+      color: #916f38;
+      font-weight: 900;
+      font-size: 12px;
+    }
+
+    .process-item h3 {
+      margin-top: 42px;
+      font-family: Inter, ui-sans-serif, system-ui, sans-serif;
+      font-weight: 900;
+      color: var(--ink);
+      font-size: 17px;
+    }
+
+    .process-item p {
+      margin: 8px 0 0;
+      color: #625c51;
+      font-size: 13px;
+    }
+
+    .terms-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      border-top: 1px solid var(--line-light);
+      border-left: 1px solid var(--line-light);
+    }
+
+    .term {
+      min-height: 128px;
+      padding: 18px;
+      border-right: 1px solid var(--line-light);
+      border-bottom: 1px solid var(--line-light);
+    }
+
+    .term strong {
+      display: block;
+      color: #221f19;
+      font-size: 14px;
+    }
+
+    .term span {
+      display: block;
+      margin-top: 8px;
+      color: #60594d;
+      font-size: 13px;
+    }
+
+    .pdf-stage {
+      border: 1px solid var(--line-light);
+      border-radius: var(--radius);
+      overflow: hidden;
+      background: #171717;
+    }
+
+    .pdf-toolbar {
+      min-height: 56px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 14px;
+      border-bottom: 1px solid rgba(255, 255, 255, .10);
+      color: rgba(247, 240, 223, .78);
+      background: #141310;
+      font-size: 12px;
+    }
+
+    .pdf-toolbar a,
+    .upload-label {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 36px;
+      padding: 8px 11px;
+      border: 1px solid rgba(247, 240, 223, .20);
+      border-radius: var(--radius);
+      color: var(--paper);
+      text-decoration: none;
+      background: rgba(255, 255, 255, .06);
+      font-size: 12px;
+      cursor: pointer;
+    }
+
+    #localPdf {
+      display: none;
+    }
+
+    .pdf-frame {
+      position: relative;
+      min-height: 620px;
+      height: 72vh;
+      background:
+        linear-gradient(90deg, rgba(255, 255, 255, .04) 1px, transparent 1px),
+        linear-gradient(0deg, rgba(255, 255, 255, .035) 1px, transparent 1px),
+        #171717;
+      background-size: 42px 42px;
+    }
+
+    .pdf-frame iframe {
+      display: none;
+      width: 100%;
+      height: 100%;
+      border: 0;
+      background: white;
+    }
+
+    .pdf-empty {
+      position: absolute;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+      text-align: center;
+      color: var(--paper);
+    }
+
+    .pdf-empty-inner {
+      width: min(520px, 100%);
+    }
+
+    .pdf-icon {
+      width: 72px;
+      height: 92px;
+      margin: 0 auto 18px;
+      display: grid;
+      place-items: center;
+      border: 1px solid rgba(217, 180, 110, .44);
+      border-radius: var(--radius);
+      color: var(--gold-2);
+      background: rgba(217, 180, 110, .08);
+      font-weight: 900;
+    }
+
+    .pdf-empty h3 {
+      font-size: 28px;
+    }
+
+    .pdf-empty p {
+      margin: 10px auto 0;
+      max-width: 440px;
+      color: rgba(247, 240, 223, .66);
+      font-size: 13px;
+    }
+
+    .summary {
+      position: sticky;
+      top: 96px;
+      border-radius: var(--radius);
+      overflow: hidden;
+      background: #141310;
+      color: var(--paper);
+      box-shadow: var(--shadow);
+      border: 1px solid rgba(255, 255, 255, .16);
+    }
+
+    .summary-hero {
+      padding: 22px;
+      background:
+        linear-gradient(135deg, rgba(217, 180, 110, .22), rgba(126, 200, 189, .08)),
+        #181711;
+      border-bottom: 1px solid var(--line-dark);
+    }
+
+    .summary-kicker {
+      color: var(--gold-2);
+      font-size: 11px;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 0;
+    }
+
+    .summary-title {
+      margin-top: 8px;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 30px;
+      line-height: 1.05;
+    }
+
+    .summary-body {
+      padding: 18px 22px 22px;
+    }
+
+    .breakdown {
+      display: grid;
+      gap: 12px;
+    }
+
+    .row {
+      display: flex;
+      align-items: start;
+      justify-content: space-between;
+      gap: 14px;
+      color: rgba(247, 240, 223, .74);
+      font-size: 12px;
+    }
+
+    .row strong {
+      color: var(--paper);
+      white-space: nowrap;
+    }
+
+    .row.discount {
+      color: #92dfb5;
+    }
+
+    .row.discount strong {
+      color: #92dfb5;
+    }
+
+    .summary-divider {
+      height: 1px;
+      margin: 18px 0;
+      background: rgba(255, 255, 255, .13);
+    }
+
+    .saving-line {
+      display: flex;
+      justify-content: space-between;
+      gap: 14px;
+      color: #92dfb5;
+      font-size: 12px;
+      font-weight: 850;
+    }
+
+    .total-label {
+      color: rgba(247, 240, 223, .56);
+      font-size: 11px;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 0;
+    }
+
+    .total {
+      margin-top: 6px;
+      color: var(--gold-2);
+      font-size: 48px;
+      line-height: .95;
+      font-weight: 950;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .currency {
+      margin-top: 7px;
+      color: rgba(247, 240, 223, .58);
+      font-size: 11px;
+    }
+
+    .summary-actions {
+      margin-top: 20px;
+      display: grid;
+      gap: 9px;
+    }
+
+    .summary-actions button,
+    .summary-actions a {
+      min-height: 46px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      padding: 11px 13px;
+      border: 1px solid rgba(247, 240, 223, .18);
+      border-radius: var(--radius);
+      background: rgba(247, 240, 223, .06);
+      color: var(--paper);
+      text-decoration: none;
+      font-weight: 850;
+      transition: transform .16s ease, background .16s ease, border-color .16s ease;
+    }
+
+    .summary-actions button:hover,
+    .summary-actions a:hover {
+      transform: translateY(-1px);
+      border-color: rgba(217, 180, 110, .52);
+      background: rgba(217, 180, 110, .10);
+    }
+
+    .summary-actions .gold {
+      border-color: rgba(217, 180, 110, .68);
+      color: #191815;
+      background: linear-gradient(135deg, var(--gold-2), var(--gold));
+    }
+
+    .summary-note {
+      margin-top: 14px;
+      color: rgba(247, 240, 223, .56);
+      font-size: 11px;
+    }
+
+    .footer {
+      background: #10100e;
+      color: var(--paper);
+      border-top: 1px solid var(--line-dark);
+    }
+
+    .footer-inner {
+      width: min(var(--max), calc(100% - 40px));
+      margin: 0 auto;
+      padding: 34px 0 42px;
+      display: flex;
+      justify-content: space-between;
+      gap: 28px;
+      align-items: end;
+    }
+
+    .signature {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 26px;
+    }
+
+    .signature small {
+      display: block;
+      margin-top: 5px;
+      color: rgba(247, 240, 223, .58);
+      font-family: Inter, ui-sans-serif, system-ui, sans-serif;
+      font-size: 12px;
+    }
+
+    .contact {
+      text-align: right;
+    }
+
+    .contact span {
+      display: block;
+      color: rgba(247, 240, 223, .54);
+      font-size: 11px;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 0;
+    }
+
+    .contact a {
+      display: block;
+      margin-top: 4px;
+      color: var(--gold-2);
+      font-size: 21px;
+      font-weight: 900;
+      text-decoration: none;
+    }
+
+    .toast {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      z-index: 90;
+      padding: 13px 15px;
+      border: 1px solid rgba(255, 255, 255, .20);
+      border-radius: var(--radius);
+      background: #141310;
+      color: var(--paper);
+      box-shadow: var(--shadow);
+      font-size: 13px;
+      opacity: 0;
+      transform: translateY(18px);
+      pointer-events: none;
+      transition: opacity .2s ease, transform .2s ease;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .reveal {
+      scroll-margin-top: 96px;
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity .6s ease, transform .6s ease;
+    }
+
+    section[id] {
+      scroll-margin-top: 96px;
+    }
+
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 1060px) {
+      .hero-inner,
+      .main-inner {
+        grid-template-columns: 1fr;
+      }
+
+      .quote-glass {
+        max-width: 560px;
+      }
+
+      .summary {
+        position: relative;
+        top: auto;
+        order: -1;
+      }
+    }
+
+    @media (max-width: 820px) {
+      .navline a:not(.nav-cta) {
+        display: none;
+      }
+
+      h1 {
+        font-size: 56px;
+      }
+
+      .hero-inner {
+        padding-top: 64px;
+        gap: 34px;
+      }
+
+      .hero-bottom {
+        grid-template-columns: 1fr;
+      }
+
+      .section-head,
+      .activity-row,
+      .activity-detail {
+        grid-template-columns: 1fr;
+      }
+
+      .activity-side {
+        justify-items: start;
+        grid-template-columns: minmax(0, 1fr) auto;
+        align-items: center;
+      }
+
+      .activity-price,
+      .provided {
+        text-align: left;
+        justify-items: start;
+      }
+
+      .provided-note {
+        max-width: 280px;
+      }
+
+      .package-grid,
+      .process-strip,
+      .terms-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .pdf-frame {
+        min-height: 500px;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .shell,
+      .hero-inner,
+      .hero-bottom,
+      .main-inner,
+      .footer-inner {
+        width: min(100% - 24px, var(--max));
+      }
+
+      .topbar-inner {
+        min-height: 64px;
+      }
+
+      .brand-word {
+        font-size: 19px;
+      }
+
+      .nav-cta {
+        padding: 9px 10px;
+        font-size: 12px;
+      }
+
+      .hero {
+        min-height: 92vh;
+      }
+
+      h1 {
+        font-size: 42px;
+      }
+
+      .hero-subtitle {
+        font-size: 16px;
+      }
+
+      .hero-actions {
+        display: grid;
+      }
+
+      .quote-metrics {
+        grid-template-columns: 1fr;
+      }
+
+      .metric {
+        border-right: 0;
+      }
+
+      .main-inner {
+        padding-top: 44px;
+      }
+
+      .section-head h2 {
+        font-size: 33px;
+      }
+
+      .activity-trigger {
+        min-height: 70px;
+        font-size: 26px;
+      }
+
+      .activity-side {
+        grid-template-columns: 1fr;
+      }
+
+      .package-renders {
+        font-size: 36px;
+      }
+
+      .package-total {
+        font-size: 30px;
+      }
+
+      .total {
+        font-size: 42px;
+      }
+
+      .footer-inner {
+        align-items: start;
+        flex-direction: column;
+      }
+
+      .contact {
+        text-align: left;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        scroll-behavior: auto !important;
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+      }
+    }
+
+    @media print {
+      :root {
+        color-scheme: light;
+      }
+
+      body,
+      .main-band {
+        color: #111;
+        background: #fff;
+      }
+
+      .topbar,
+      .hero-media,
+      .hero-bottom,
+      .summary-actions,
+      .pdf-toolbar,
+      .toast {
+        display: none !important;
+      }
+
+      .hero {
+        min-height: auto;
+        color: #111;
+        border-bottom: 0;
+      }
+
+      .hero-inner,
+      .main-inner {
+        display: block;
+        padding: 24px 0;
+      }
+
+      .quote-glass,
+      .summary,
+      .stamp,
+      .why-box,
+      .pdf-stage {
+        box-shadow: none;
+      }
+
+      .quote-glass,
+      .summary {
+        color: #111;
+        background: #fff;
+        border: 1px solid #bbb;
+      }
+
+      .activity-panel {
+        grid-template-rows: 1fr !important;
+      }
+
+      .package input:not(:checked) + .stamp {
+        opacity: .28;
+      }
+
+      .pdf-frame {
+        min-height: 360px;
+        height: 360px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="shell topbar-inner">
+      <a class="brand" href="#inicio" aria-label="Ir al inicio">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="25" height="25" viewBox="0 0 25 25" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M4.5 19.5V9.7L12.5 4.5L20.5 9.7V19.5" stroke="#F2DB9A" stroke-width="1.45"/>
+            <path d="M8.2 19.5V13.3H16.8V19.5M4.5 19.5H20.5" stroke="#F7F0DF" stroke-width="1.45"/>
+          </svg>
+        </span>
+        <span class="brand-word">Construc<span>T</span>era</span>
+      </a>
+      <nav class="navline" aria-label="Secciones de cotizacion">
+        <a href="#actividades">Actividades</a>
+        <a href="#paquetes">Paquetes</a>
+        <a href="#plano">PDF</a>
+        <a class="nav-cta" href="#resumen">Elegir plan</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero" id="inicio">
+    <div class="hero-media" aria-hidden="true">
+      <img src="assets/hero-residencia.png" alt="" />
+    </div>
+
+    <div class="hero-inner">
+      <div>
+        <div class="eyebrow">Propuesta COT-RT-260706</div>
+        <h1>ConstrucTera</h1>
+        <p class="hero-subtitle">Cotizacion de renders para proyecto <strong>Casa Habitacion Ahuatlan</strong>: modelado arquitectonico, direccion visual y produccion de imagenes comerciales a partir de planos en PDF.</p>
+        <div class="hero-actions">
+          <a class="button primary" href="#paquetes">Ver paquetes</a>
+          <a class="button" href="#actividades">Revisar desglose</a>
+        </div>
+      </div>
+
+      <aside class="quote-glass" aria-label="Datos base del proyecto">
+        <div class="quote-glass-head">
+          <div class="quote-label">Proyecto base</div>
+          <h2>Casa Habitacion Ahuatlan desde PDF</h2>
+        </div>
+        <div class="quote-metrics">
+          <div class="metric"><strong>158 m2</strong><span>Superficie construida para calculo</span></div>
+          <div class="metric"><strong>88 m2</strong><span>Planta baja indicada</span></div>
+          <div class="metric"><strong>70 m2</strong><span>Planta alta indicada</span></div>
+          <div class="metric"><strong>15 dias</strong><span>Vigencia de propuesta</span></div>
+        </div>
+      </aside>
+    </div>
+
+    <div class="hero-bottom">
+      <div class="ticker" aria-hidden="true">
+        <div class="ticker-track">
+          <span>Modelo 3D en SketchUp</span><span>Materiales y acabados</span><span>Direcciones de camara</span><span>Exploracion multi-IA</span><span>Postproduccion</span><span>Control de fidelidad arquitectonica</span>
+          <span>Modelo 3D en SketchUp</span><span>Materiales y acabados</span><span>Direcciones de camara</span><span>Exploracion multi-IA</span><span>Postproduccion</span><span>Control de fidelidad arquitectonica</span>
+        </div>
+      </div>
+      <span>Emitida el 06 de julio de 2026</span>
+    </div>
+  </section>
+
+  <main class="main-band">
+    <div class="main-inner">
+      <div class="content-stack">
+        <section id="actividades" class="reveal">
+          <div class="section-head">
+            <div>
+              <div class="section-kicker">01 | Fases descontables</div>
+              <h2>Trabajos previos a la imagen final</h2>
+              <p class="section-copy">Cada actividad puede descontarse si el cliente ya la entrega lista, completa y utilizable. El checkbox significa: <strong>ya tengo esto y no necesito que se cotice</strong>.</p>
+            </div>
+            <div class="status-pill" id="phaseSubtotalLabel">$12,532 en preparacion</div>
+          </div>
+
+          <div class="activities" id="activityList"></div>
+        </section>
+
+        <section id="paquetes" class="reveal">
+          <div class="section-head">
+            <div>
+              <div class="section-kicker">02 | Paquetes de renders</div>
+              <h2>Elige el sello de produccion</h2>
+              <p class="section-copy">Los paquetes incluyen escenas, camaras, iluminacion, pruebas con herramientas de inteligencia artificial, correccion de resultados, postproduccion y entrega final.</p>
+            </div>
+            <div class="status-pill" id="selectedBadge">Recomendado: 5 renders</div>
+          </div>
+
+          <div class="package-grid" id="packageGrid">
+            <div class="package">
+              <input type="radio" name="package" id="pkg3" value="3" />
+              <label class="stamp" for="pkg3" style="--local-hue: 10deg">
+                <span class="stamp-edge" aria-hidden="true"></span>
+                <span class="stamp-top">
+                  <span>
+                    <span class="package-name">Esencial</span>
+                    <span class="package-renders">3 renders</span>
+                  </span>
+                </span>
+                <span>
+                  <span class="package-total" data-package-total="3">$22,132</span>
+                  <span class="package-meta">Produccion visual: $9,600</span>
+                </span>
+                <ul class="package-list">
+                  <li>Hasta 3 encuadres aprobados</li>
+                  <li>1 exterior y 2 interiores, o combinacion equivalente</li>
+                  <li>Dos rondas de ajuste</li>
+                </ul>
+              </label>
+            </div>
+
+            <div class="package">
+              <input type="radio" name="package" id="pkg5" value="5" checked />
+              <label class="stamp" for="pkg5" style="--local-hue: 70deg">
+                <span class="stamp-edge" aria-hidden="true"></span>
+                <span class="stamp-top">
+                  <span>
+                    <span class="package-name">Presentacion</span>
+                    <span class="package-renders">5 renders</span>
+                  </span>
+                  <span class="package-badge">Recomendado</span>
+                </span>
+                <span>
+                  <span class="package-total" data-package-total="5">$27,032</span>
+                  <span class="package-meta">Produccion visual: $14,500</span>
+                </span>
+                <ul class="package-list">
+                  <li>Fachada principal, fachada posterior o jardin</li>
+                  <li>Sala-comedor, cocina y recamara principal</li>
+                  <li>Dos rondas de ajuste</li>
+                </ul>
+              </label>
+            </div>
+
+            <div class="package">
+              <input type="radio" name="package" id="pkg7" value="7" />
+              <label class="stamp" for="pkg7" style="--local-hue: 135deg">
+                <span class="stamp-edge" aria-hidden="true"></span>
+                <span class="stamp-top">
+                  <span>
+                    <span class="package-name">Comercial</span>
+                    <span class="package-renders">7 renders</span>
+                  </span>
+                </span>
+                <span>
+                  <span class="package-total" data-package-total="7">$31,432</span>
+                  <span class="package-meta">Produccion visual: $18,900</span>
+                </span>
+                <ul class="package-list">
+                  <li>Mayor cobertura de interiores y exteriores</li>
+                  <li>Una escena nocturna opcional</li>
+                  <li>Versiones para presentacion y redes</li>
+                </ul>
+              </label>
+            </div>
+
+            <div class="package">
+              <input type="radio" name="package" id="pkg10" value="10" />
+              <label class="stamp" for="pkg10" style="--local-hue: 210deg">
+                <span class="stamp-edge" aria-hidden="true"></span>
+                <span class="stamp-top">
+                  <span>
+                    <span class="package-name">Integral</span>
+                    <span class="package-renders">10 renders</span>
+                  </span>
+                </span>
+                <span>
+                  <span class="package-total" data-package-total="10">$37,532</span>
+                  <span class="package-meta">Produccion visual: $25,000</span>
+                </span>
+                <ul class="package-list">
+                  <li>Cobertura completa del proyecto</li>
+                  <li>Una escena nocturna incluida</li>
+                  <li>Paquete digital organizado por vista</li>
+                </ul>
+              </label>
+            </div>
+          </div>
+        </section>
+
+        <section class="reveal">
+          <div class="section-head">
+            <div>
+              <div class="section-kicker">03 | Metodo de alta fidelidad</div>
+              <h2>Tecnologia con direccion arquitectonica</h2>
+              <p class="section-copy">La inteligencia artificial forma parte del proceso, pero el valor se sostiene en la interpretacion tecnica, el control de geometria y la seleccion critica de resultados.</p>
+            </div>
+          </div>
+
+          <div class="process-strip">
+            <div class="process-item"><div class="process-num">01</div><h3>Base y encuadre</h3><p>Preparacion de vistas desde el modelo, composicion y control de camara.</p></div>
+            <div class="process-item"><div class="process-num">02</div><h3>Exploracion multi-IA</h3><p>ChatGPT, Gemini, ProMeAI y herramientas equivalentes segun la escena.</p></div>
+            <div class="process-item"><div class="process-num">03</div><h3>Correccion visual</h3><p>Depuracion de deformaciones, materiales, iluminacion y consistencia arquitectonica.</p></div>
+            <div class="process-item"><div class="process-num">04</div><h3>Entrega pulida</h3><p>Color, contraste, limpieza, alta resolucion y formatos digitales finales.</p></div>
+          </div>
+        </section>
+
+        <section class="reveal">
+          <div class="section-head">
+            <div>
+              <div class="section-kicker">04 | Condiciones</div>
+              <h2>Alcance comercial</h2>
+            </div>
+          </div>
+          <div class="terms-grid">
+            <div class="term"><strong>Revisiones incluidas</strong><span>Dos rondas: una sobre modelo, materiales y camaras; otra sobre imagenes preliminares.</span></div>
+            <div class="term"><strong>Cambios arquitectonicos</strong><span>Despues de aprobar el modelo, modificaciones de distribucion, vanos o volumen se cotizan por separado.</span></div>
+            <div class="term"><strong>Forma de pago</strong><span>50% de anticipo, 30% al aprobar modelo y escenas, 20% antes de entregar imagenes finales sin marca de agua.</span></div>
+            <div class="term"><strong>IVA</strong><span>Precios en MXN. IVA no incluido; se agrega en caso de requerir factura.</span></div>
+            <div class="term"><strong>Modelo editable</strong><span>El archivo SketchUp no se considera incluido salvo contratacion expresa.</span></div>
+            <div class="term"><strong>Archivos entregados</strong><span>Imagenes JPG/PNG en alta resolucion y versiones optimizadas para envio digital.</span></div>
+          </div>
+        </section>
+
+        <section id="plano" class="reveal">
+          <div class="section-head">
+            <div>
+              <div class="section-kicker">05 | Anexo tecnico</div>
+              <h2>Plano arquitectonico en PDF</h2>
+              <p class="section-copy">El visor carga automaticamente un archivo llamado <strong>proyecto.pdf</strong> colocado junto a este HTML. Tambien permite previsualizar un PDF local sin subirlo a ningun servidor.</p>
+            </div>
+          </div>
+
+          <div class="pdf-stage">
+            <div class="pdf-toolbar">
+              <span>Documento base de interpretacion</span>
+              <span>
+                <label class="upload-label" for="localPdf">Cargar PDF</label>
+                <input id="localPdf" type="file" accept="application/pdf" />
+                <a id="openPdf" href="proyecto.pdf" target="_blank" rel="noopener" style="display:none">Abrir PDF</a>
+              </span>
+            </div>
+            <div class="pdf-frame">
+              <iframe id="pdfViewer" title="Plano arquitectonico del proyecto"></iframe>
+              <div class="pdf-empty" id="pdfPlaceholder">
+                <div class="pdf-empty-inner">
+                  <div class="pdf-icon">PDF</div>
+                  <h3>Plano listo para anexarse</h3>
+                  <p>Cuando se agregue el archivo definitivo como <strong>proyecto.pdf</strong>, el cliente lo vera en esta seccion al final de la cotizacion.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <aside class="summary" id="resumen" aria-live="polite">
+        <div class="summary-hero">
+          <div class="summary-kicker">Resumen vivo</div>
+          <div class="summary-title" id="summaryPackage">Paquete Presentacion | 5 renders</div>
+        </div>
+        <div class="summary-body">
+          <div class="breakdown" id="breakdown"></div>
+          <div class="summary-divider"></div>
+          <div class="saving-line"><span>Ahorro por entregables existentes</span><strong id="savings">$0</strong></div>
+          <div class="summary-divider"></div>
+          <div class="total-label">Inversion total</div>
+          <div class="total" id="total">$27,032</div>
+          <div class="currency">MXN | IVA no incluido</div>
+
+          <div class="summary-actions">
+            <button class="gold" id="whatsappBtn" type="button">Elegir este paquete</button>
+            <button id="copyBtn" type="button">Copiar resumen</button>
+            <button id="printBtn" type="button">Imprimir / guardar PDF</button>
+          </div>
+          <div class="summary-note">La seleccion queda sujeta a validacion tecnica de archivos. La contratacion inicia con anticipo.</div>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="signature">Arq. Daniel Vallejo<small>Direccion de proyecto | ConstrucTera</small></div>
+      <div class="contact"><span>Contacto directo</span><a href="tel:+525574473218">55 7447 3218</a></div>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast">Resumen copiado</div>
+
+  <script>
+    (() => {
+      const CONFIG = {
+        area: 158,
+        quoteId: "COT-RT-260706",
+        project: "Casa Habitacion Ahuatlan",
+        phone: "5215574473218",
+        phases: {
+          base: {
+            code: "RV-01 / RV-02",
+            title: "Analisis documental + base digital",
+            short: "Analisis + base digital",
+            amount: 8 * 158,
+            rate: "$8/m2 x 158 m2",
+            checkbox: "Ya tengo esto",
+            note: "Si se marca, se descuenta porque ya no se cotiza esta fase.",
+            steps: [
+              "Recepcion y lectura del plano arquitectonico en PDF.",
+              "Revision de plantas, azotea, corte, fachada, cotas, niveles, puertas y ventanas.",
+              "Deteccion de datos faltantes, contradicciones o zonas ilegibles.",
+              "Importacion, escalado y verificacion dimensional del PDF.",
+              "Trazado de referencias limpias para muros, vanos, escaleras, niveles y losas.",
+              "Listado de dudas tecnicas para validar antes de modelar."
+            ],
+            why: [
+              "El PDF no es un archivo editable de trabajo. Antes de producir imagenes hay que convertirlo en una base confiable.",
+              "Esta fase evita que un error de escala o una cota dudosa se arrastre al modelo, a las vistas y al render final."
+            ]
+          },
+          model: {
+            code: "RV-03",
+            title: "Modelado arquitectonico 3D",
+            short: "Modelo arquitectonico 3D",
+            amount: 46 * 158,
+            rate: "$46/m2 x 158 m2",
+            checkbox: "Ya tengo esto",
+            note: "Debe ser editable, escalado y consistente con los planos.",
+            steps: [
+              "Levantamiento de planta baja, planta alta y azotea.",
+              "Modelado de muros, losas, cubiertas, pretiles, volados y escaleras.",
+              "Colocacion de puertas, ventanas, cancelerias y elementos visibles de fachada.",
+              "Modelado de plataformas, patios, terrazas, bardas o limites inmediatos necesarios.",
+              "Organizacion por grupos, componentes, etiquetas y escenas tecnicas.",
+              "Revision de alturas, niveles y correspondencia contra plantas, corte y fachada."
+            ],
+            why: [
+              "Es el componente mas delicado porque reconstruye el proyecto desde informacion 2D. El modelo sostiene todos los encuadres y reduce retrabajos.",
+              "Se mantiene debajo de $8,000 para este proyecto, pero lo bastante alto para incentivar que el cliente entregue un modelo 3D utilizable si ya lo tiene."
+            ]
+          },
+          finishes: {
+            code: "RV-04",
+            title: "Acabados y materiales",
+            short: "Acabados y materiales",
+            amount: 1500,
+            rate: "Costo fijo por proyecto",
+            checkbox: "Ya tengo esto",
+            note: "Aplica si existe catalogo o paleta clara de materiales.",
+            steps: [
+              "Definicion de paleta general y estilo visual.",
+              "Seleccion de materiales para fachada, pisos, muros, plafones y carpinterias.",
+              "Preparacion de texturas digitales y ajuste de escala visual.",
+              "Asignacion de acabados al modelo y criterios por espacio.",
+              "Validacion de tonos, contraste, calidez y coherencia entre interiores y exteriores.",
+              "Registro de materiales usados como catalogo base de produccion."
+            ],
+            why: [
+              "Cuando el cliente no entrega acabados, esta fase ya es una propuesta visual. No se cobra como render, se cobra como direccion de materiales.",
+              "Definir materiales antes de producir evita iteraciones costosas y resultados que se vean genericos."
+            ]
+          },
+          furniture: {
+            code: "RV-05",
+            title: "Mobiliario especifico",
+            short: "Mobiliario especifico",
+            amount: 2500,
+            rate: "Costo fijo por proyecto",
+            checkbox: "Ya tengo esto",
+            note: "Aplica si el mobiliario especifico ya existe o no se requiere.",
+            steps: [
+              "Identificacion de los espacios que requieren mobiliario protagonista.",
+              "Seleccion, limpieza u optimizacion de modelos tridimensionales.",
+              "Adaptacion de piezas fijas como cocina, closets, muebles de bano o centros de entretenimiento.",
+              "Colocacion de luminarias, accesorios, vegetacion y piezas de escala.",
+              "Revision de proporciones, circulaciones y lectura comercial del espacio.",
+              "Homologacion de estilo para que las vistas se perciban como una misma propuesta."
+            ],
+            why: [
+              "El mobiliario especifico no es relleno decorativo: comunica escala, uso y valor percibido del proyecto.",
+              "El mobiliario generico de ambientacion se incluye dentro de los paquetes; este concepto cubre piezas particulares que requieren adaptacion."
+            ]
+          }
+        },
+        packages: {
+          3: { label: "Esencial", renders: 3, amount: 9600 },
+          5: { label: "Presentacion", renders: 5, amount: 14500 },
+          7: { label: "Comercial", renders: 7, amount: 18900 },
+          10: { label: "Integral", renders: 10, amount: 25000 }
+        }
+      };
+
+      const money = new Intl.NumberFormat("es-MX", {
+        style: "currency",
+        currency: "MXN",
+        maximumFractionDigits: 0
+      });
+
+      const activityList = document.getElementById("activityList");
+      const breakdown = document.getElementById("breakdown");
+      const totalEl = document.getElementById("total");
+      const savingsEl = document.getElementById("savings");
+      const summaryPackage = document.getElementById("summaryPackage");
+      const selectedBadge = document.getElementById("selectedBadge");
+      const phaseSubtotalLabel = document.getElementById("phaseSubtotalLabel");
+      const toast = document.getElementById("toast");
+      const radios = [...document.querySelectorAll('input[name="package"]')];
+
+      const state = {
+        provided: new Set(),
+        package: 5
+      };
+
+      function createActivities() {
+        activityList.innerHTML = Object.entries(CONFIG.phases).map(([key, phase], index) => {
+          const steps = phase.steps.map(step => `<li>${step}</li>`).join("");
+          const why = phase.why.map(item => `<p>${item}</p>`).join("");
+          const open = index === 0;
+          return `
+            <article class="activity" data-activity="${key}">
+              <div class="activity-row">
+                <button class="activity-trigger" type="button" aria-expanded="${open}" aria-controls="panel-${key}">
+                  ${phase.title}
+                </button>
+                <div class="activity-side">
+                  <div class="activity-price">
+                    <strong>${money.format(phase.amount)}</strong>
+                    <small>${phase.rate}</small>
+                  </div>
+                  <label class="provided">
+                    <span class="provided-line"><input class="phase-check" type="checkbox" data-key="${key}" /> ${phase.checkbox}</span>
+                    <span class="provided-note">${phase.note}</span>
+                  </label>
+                </div>
+              </div>
+              <div class="activity-panel" id="panel-${key}" aria-hidden="${String(!open)}">
+                <div class="activity-panel-inner">
+                  <div class="activity-detail">
+                    <div>
+                      <h3>Paso a paso</h3>
+                      <ol class="step-list">${steps}</ol>
+                    </div>
+                    <div class="why-box">
+                      <h3>Por que se cobra asi</h3>
+                      ${why}
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </article>
+          `;
+        }).join("");
+      }
+
+      function readUiState() {
+        const checks = [...document.querySelectorAll(".phase-check")];
+        state.provided = new Set(checks.filter(check => check.checked).map(check => check.dataset.key));
+        const selected = radios.find(radio => radio.checked);
+        state.package = selected ? Number(selected.value) : 5;
+      }
+
+      function activePhaseSubtotal() {
+        return Object.entries(CONFIG.phases).reduce((total, [key, phase]) => {
+          return state.provided.has(key) ? total : total + phase.amount;
+        }, 0);
+      }
+
+      function totalSavings() {
+        return Object.entries(CONFIG.phases).reduce((total, [key, phase]) => {
+          return state.provided.has(key) ? total + phase.amount : total;
+        }, 0);
+      }
+
+      function updatePackageTotals(phaseSubtotal) {
+        Object.entries(CONFIG.packages).forEach(([key, pkg]) => {
+          const node = document.querySelector(`[data-package-total="${key}"]`);
+          if (node) node.textContent = money.format(phaseSubtotal + pkg.amount);
+        });
+      }
+
+      function updateActivities() {
+        Object.keys(CONFIG.phases).forEach(key => {
+          const node = document.querySelector(`[data-activity="${key}"]`);
+          if (node) node.classList.toggle("is-provided", state.provided.has(key));
+        });
+      }
+
+      function render() {
+        readUiState();
+        const pkg = CONFIG.packages[state.package];
+        const phaseSubtotal = activePhaseSubtotal();
+        const savings = totalSavings();
+        const total = phaseSubtotal + pkg.amount;
+        const rows = [];
+
+        Object.entries(CONFIG.phases).forEach(([key, phase]) => {
+          if (state.provided.has(key)) {
+            rows.push(`<div class="row discount"><span>${phase.short}<br><small>Ya lo tiene el cliente</small></span><strong>-${money.format(phase.amount)}</strong></div>`);
+          } else {
+            rows.push(`<div class="row"><span>${phase.short}</span><strong>${money.format(phase.amount)}</strong></div>`);
+          }
+        });
+
+        rows.push(`<div class="row"><span>Produccion visual | ${pkg.renders} renders</span><strong>${money.format(pkg.amount)}</strong></div>`);
+        breakdown.innerHTML = rows.join("");
+        totalEl.textContent = money.format(total);
+        savingsEl.textContent = money.format(savings);
+        summaryPackage.textContent = `Paquete ${pkg.label} | ${pkg.renders} renders`;
+        selectedBadge.textContent = `${pkg.label}: ${pkg.renders} renders`;
+        phaseSubtotalLabel.textContent = `${money.format(phaseSubtotal)} en preparacion`;
+        updatePackageTotals(phaseSubtotal);
+        updateActivities();
+        persist();
+      }
+
+      function persist() {
+        localStorage.setItem("constructeraPremiumQuote", JSON.stringify({
+          provided: [...state.provided],
+          package: state.package
+        }));
+      }
+
+      function restore() {
+        try {
+          const saved = JSON.parse(localStorage.getItem("constructeraPremiumQuote"));
+          if (!saved) return;
+          document.querySelectorAll(".phase-check").forEach(check => {
+            check.checked = Array.isArray(saved.provided) && saved.provided.includes(check.dataset.key);
+          });
+          const selected = radios.find(radio => Number(radio.value) === Number(saved.package));
+          if (selected) selected.checked = true;
+        } catch (_) {}
+      }
+
+      function summaryText() {
+        readUiState();
+        const pkg = CONFIG.packages[state.package];
+        const included = Object.entries(CONFIG.phases).filter(([key]) => !state.provided.has(key));
+        const discounted = Object.entries(CONFIG.phases).filter(([key]) => state.provided.has(key));
+        const phaseTotal = activePhaseSubtotal();
+        const total = phaseTotal + pkg.amount;
+        const lines = [
+          `ConstrucTera | ${CONFIG.quoteId}`,
+          `Proyecto: ${CONFIG.project} (${CONFIG.area} m2)`,
+          `Paquete seleccionado: ${pkg.label} | ${pkg.renders} renders`,
+          "",
+          "Conceptos incluidos:",
+          ...included.map(([, phase]) => `- ${phase.short}: ${money.format(phase.amount)}`),
+          `- Produccion visual: ${money.format(pkg.amount)}`,
+          ...(discounted.length ? ["", "Fases que el cliente ya tiene:", ...discounted.map(([, phase]) => `- ${phase.short}: descuento de ${money.format(phase.amount)}`)] : []),
+          "",
+          `TOTAL: ${money.format(total)} MXN + IVA en caso de requerir factura`,
+          "Incluye dos rondas de revision.",
+          "",
+          "Arq. Daniel Vallejo | ConstrucTera | 55 7447 3218"
+        ];
+        return lines.join("\n");
+      }
+
+      function showToast(message) {
+        toast.textContent = message;
+        toast.classList.add("show");
+        window.setTimeout(() => toast.classList.remove("show"), 1900);
+      }
+
+      function bindAccordions() {
+        activityList.addEventListener("click", event => {
+          const trigger = event.target.closest(".activity-trigger");
+          if (!trigger) return;
+          const panel = document.getElementById(trigger.getAttribute("aria-controls"));
+          const willOpen = trigger.getAttribute("aria-expanded") !== "true";
+          document.querySelectorAll(".activity-trigger").forEach(button => button.setAttribute("aria-expanded", "false"));
+          document.querySelectorAll(".activity-panel").forEach(item => item.setAttribute("aria-hidden", "true"));
+          trigger.setAttribute("aria-expanded", String(willOpen));
+          panel?.setAttribute("aria-hidden", String(!willOpen));
+        });
+
+        activityList.addEventListener("change", event => {
+          if (!event.target.matches(".phase-check")) return;
+          render();
+        });
+      }
+
+      function bindPackages() {
+        radios.forEach(radio => radio.addEventListener("change", () => {
+          requestOrientationAccess();
+          render();
+        }));
+
+        document.querySelectorAll(".stamp").forEach(stamp => {
+          stamp.addEventListener("pointermove", event => {
+            const rect = stamp.getBoundingClientRect();
+            const x = ((event.clientX - rect.left) / rect.width) * 100;
+            const y = ((event.clientY - rect.top) / rect.height) * 100;
+            const ry = ((x - 50) / 50) * 7;
+            const rx = -((y - 50) / 50) * 7;
+            stamp.style.setProperty("--mx", `${x}%`);
+            stamp.style.setProperty("--my", `${y}%`);
+            stamp.style.setProperty("--rx", `${rx}deg`);
+            stamp.style.setProperty("--ry", `${ry}deg`);
+          });
+          stamp.addEventListener("pointerleave", () => {
+            stamp.style.setProperty("--mx", "50%");
+            stamp.style.setProperty("--my", "50%");
+            stamp.style.setProperty("--rx", "0deg");
+            stamp.style.setProperty("--ry", "0deg");
+          });
+        });
+      }
+
+      let orientationBound = false;
+
+      async function requestOrientationAccess() {
+        if (orientationBound || typeof DeviceOrientationEvent === "undefined") return;
+        try {
+          if (typeof DeviceOrientationEvent.requestPermission === "function") {
+            const permission = await DeviceOrientationEvent.requestPermission();
+            if (permission !== "granted") return;
+          }
+          window.addEventListener("deviceorientation", handleOrientation, true);
+          orientationBound = true;
+        } catch (_) {}
+      }
+
+      function handleOrientation(event) {
+        const gamma = Math.max(-28, Math.min(28, event.gamma || 0));
+        const beta = Math.max(-28, Math.min(28, event.beta || 0));
+        const rx = beta / -5;
+        const ry = gamma / 5;
+        const mx = 50 + gamma * 1.2;
+        const my = 50 + beta * .75;
+        document.documentElement.style.setProperty("--rx", `${rx}deg`);
+        document.documentElement.style.setProperty("--ry", `${ry}deg`);
+        document.documentElement.style.setProperty("--mx", `${mx}%`);
+        document.documentElement.style.setProperty("--my", `${my}%`);
+      }
+
+      function bindActions() {
+        document.getElementById("copyBtn").addEventListener("click", async () => {
+          try {
+            await navigator.clipboard.writeText(summaryText());
+            showToast("Resumen copiado");
+          } catch (_) {
+            showToast("No fue posible copiar automaticamente");
+          }
+        });
+
+        document.getElementById("printBtn").addEventListener("click", () => window.print());
+
+        document.getElementById("whatsappBtn").addEventListener("click", () => {
+          const message = encodeURIComponent(`Hola, Arq. Daniel. Me interesa confirmar esta propuesta:\n\n${summaryText()}`);
+          window.open(`https://wa.me/${CONFIG.phone}?text=${message}`, "_blank", "noopener");
+        });
+      }
+
+      function bindPdf() {
+        const pdfViewer = document.getElementById("pdfViewer");
+        const pdfPlaceholder = document.getElementById("pdfPlaceholder");
+        const localPdf = document.getElementById("localPdf");
+        const openPdf = document.getElementById("openPdf");
+        const pdfUrl = "proyecto.pdf";
+
+        fetch(pdfUrl, { method: "HEAD" }).then(response => {
+          if (!response.ok) throw new Error("PDF no disponible");
+          pdfViewer.src = pdfUrl;
+          pdfViewer.style.display = "block";
+          pdfPlaceholder.style.display = "none";
+          openPdf.style.display = "inline-flex";
+        }).catch(() => {});
+
+        localPdf.addEventListener("change", event => {
+          const file = event.target.files?.[0];
+          if (!file || file.type !== "application/pdf") return;
+          const url = URL.createObjectURL(file);
+          pdfViewer.src = url;
+          pdfViewer.style.display = "block";
+          pdfPlaceholder.style.display = "none";
+        });
+      }
+
+      function bindReveal() {
+        const items = [...document.querySelectorAll(".reveal")];
+        if (!("IntersectionObserver" in window)) {
+          items.forEach(item => item.classList.add("is-visible"));
+          return;
+        }
+        const observer = new IntersectionObserver(entries => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("is-visible");
+              observer.unobserve(entry.target);
+            }
+          });
+        }, { threshold: .12 });
+        items.forEach(item => observer.observe(item));
+      }
+
+      function animateHologram() {
+        let hue = 0;
+        const tick = () => {
+          hue = (hue + .35) % 360;
+          document.documentElement.style.setProperty("--hue", `${hue}deg`);
+          requestAnimationFrame(tick);
+        };
+        requestAnimationFrame(tick);
+      }
+
+      createActivities();
+      bindAccordions();
+      bindPackages();
+      bindActions();
+      bindPdf();
+      bindReveal();
+      restore();
+      render();
+      animateHologram();
+    })();
+  </script>
+</body>
+</html>
